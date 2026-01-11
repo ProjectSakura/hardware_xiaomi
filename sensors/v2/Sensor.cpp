@@ -282,6 +282,10 @@ void SysfsPollingOneShotSensor::activate(bool enable, bool notify, bool lock) {
     }
 }
 
+void SysfsPollingOneShotSensor::writeEnable(bool enable) {
+std::call_once(mEnableOpenOnce, [&] { mEnableStream.open(mEnablePath); });
+}
+
 void SysfsPollingOneShotSensor::activate(bool enable) {
     activate(enable, true, true);
 }
